@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     template: "%s / Anxo Fandiño"
   },
   description:
-    "The portfolio of Anxo Fandiño. Projects in computer vision, human movement, and intelligent systems engineering.",
+    "The portfolio of Anxo Fandiño. Computer vision for human movement: squat analysis, barbell tracking, and browser-based rehabilitation tracking.",
   icons: {
     icon: [
       { url: "/portfolio-mark.svg", type: "image/svg+xml" }

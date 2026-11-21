@@ -18,7 +18,7 @@ export default function PortfolioPage() {
           <div className="pf-hero-bottom">
             <p>Computer vision, human movement,<br />and the systems behind them.</p>
             <a href="#work" className="pf-work-link">Explore my work <ArrowDown size={20} aria-hidden="true" /></a>
-            <span className="pf-hero-note">Built with curiosity.<br />Shared with context.</span>
+            <span className="pf-hero-note">Live demos and open code.<br />Limitations stated plainly.</span>
           </div>
         </div>
       </section>
@@ -50,7 +50,7 @@ export default function PortfolioPage() {
         <div className="pf-section-label">03 / The person behind the projects</div>
         <div>
           <h2>Curious about how<br />things <em>actually work.</em></h2>
-          <p>I&apos;m {profile.name}, an Intelligent Systems Engineering student at Universidad Intercontinental de la Empresa. My projects bring together computer vision, human movement, and the systems that make software useful.</p>
+          <p>I&apos;m {profile.name}, an Intelligent Systems Engineering student at Universidad Intercontinental de la Empresa. I build computer vision tools for human movement, from strength training and rehabilitation to the systems that make them inspectable and useful.</p>
           <p>I like following a problem from its first question to its working interface: the model, the data, the code, and how someone experiences the result.</p>
           <Link href="/about" className="pf-text-link">A little more about me <ArrowUpRight size={19} /></Link>
         </div>

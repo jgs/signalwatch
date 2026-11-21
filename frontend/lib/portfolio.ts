@@ -25,7 +25,7 @@ export const projects = [
   {
     slug: "squat-judge", number: "02", name: "Squat Judge", category: "Human movement / Computer vision",
     summary: "Looking at movement. Understanding the mechanics.",
-    description: "A final project exploring squat analysis through pose estimation, joint angles, and sequence classification.",
+    description: "Squat analysis through pose estimation, joint angles, and sequence classification, built as a university final project.",
     stack: ["Python", "YOLOv8 Pose", "TensorFlow / LSTM", "Streamlit"],
     repo: "https://github.com/jgs/Squat-Judge", demo: null, image: null, poster: null, imageAlt: "",
     mediaLabel: "Project architecture / illustrated overview",
