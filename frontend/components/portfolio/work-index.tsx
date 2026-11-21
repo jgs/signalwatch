@@ -80,6 +80,7 @@ export function WorkIndex() {
                   <div className="pf-project-actions">
                     <Link href={`/work/${project.slug}`} aria-label={`Inside the ${project.name} project`}>Inside the project <ArrowUpRight size={15} aria-hidden="true" /></Link>
                     <a href={project.repo} aria-label={`Source code for ${project.name}`} target="_blank" rel="noopener noreferrer"><Github size={15} aria-hidden="true" /> Source code</a>
+                    {project.demo ? <a href={project.demo} aria-label={`Live demo of ${project.name}`} target="_blank" rel="noopener noreferrer">Live demo <ArrowUpRight size={15} aria-hidden="true" /></a> : null}
                   </div>
                 </div>
               </div>

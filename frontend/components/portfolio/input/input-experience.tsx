@@ -4,7 +4,10 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { createPortal } from "react-dom";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Camera, CameraOff, ChevronLeft, ChevronRight, Gamepad2, Info, MousePointer2, RotateCcw, ShieldCheck, X, ZoomIn, ZoomOut } from "lucide-react";
-import { profile, projects } from "@/lib/portfolio";
+import { profile, projects as allProjects } from "@/lib/portfolio";
+
+// The hand-controlled experiment is calibrated for three projects (hand zones and previews below).
+const projects = allProjects.filter(project => project.slug !== "romtrack");
 import { InputField } from "./input-field";
 import { useCameraInput } from "./use-camera-input";
 import { useHandNavigation } from "./use-hand-navigation";

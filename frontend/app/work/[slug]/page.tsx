@@ -41,7 +41,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <h3>Scope &amp; limitations</h3><p>{project.boundary}</p>
             <div className="pf-case-actions">
               <a href={project.repo} target="_blank" rel="noopener noreferrer" className="pf-text-link">Read the repository <ArrowUpRight size={18} /></a>
-              {project.action ? <Link href={project.action.href} className="pf-text-link">{project.action.label}<ArrowUpRight size={18} /></Link> : null}
+              {project.action ? (project.action.href.startsWith("http")
+                ? <a href={project.action.href} target="_blank" rel="noopener noreferrer" className="pf-text-link">{project.action.label}<ArrowUpRight size={18} /></a>
+                : <Link href={project.action.href} className="pf-text-link">{project.action.label}<ArrowUpRight size={18} /></Link>) : null}
             </div>
           </div>
         </div>

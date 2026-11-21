@@ -4,6 +4,7 @@ Personal portfolio for Anxo Fandiño, built with Next.js and TypeScript. Project
 
 Selected projects:
 
+- [ROMtrack](https://github.com/jgs/Romtrack): browser-based rehabilitation tracking with on-device pose estimation, repetition counting, and a physiotherapist report. [Live demo](https://jgs.github.io/Romtrack/).
 - [Squat Judge](https://github.com/jgs/Squat-Judge): final project exploring pose estimation, joint angles, and squat sequence analysis.
 - [BarPath AI](https://github.com/jgs/barpath-ai): barbell trajectory analysis and annotated training footage.
 - [SIGNALWATCH](https://github.com/jgs/signalwatch): source monitoring, evidence inspection, and perception robustness.
