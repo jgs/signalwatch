@@ -34,5 +34,3 @@ From `frontend`: `npm ci`, then `npm run dev`. Checks: `npm run typecheck`, `npm
 - Coastlines: Natural Earth, public domain.
 - Anatomy illustration: `js-rich-body-highlighter`, MIT. The licence is in `frontend/public/portfolio/anatomy/LICENSE`.
 - The videos in `frontend/public/video` are all rights reserved.
-
-`backend/` and `docker/` belong to an earlier project, SIGNALWATCH, which is no longer part of the website.

@@ -1,2 +1,0 @@
-"""Realtime websocket event bus."""
-

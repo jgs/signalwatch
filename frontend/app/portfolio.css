@@ -76,7 +76,6 @@ html:has(.portfolio) { scroll-behavior: smooth; }
 .pf-project-actions { display: flex; flex-wrap: wrap; gap: 14px 24px; margin-top: 22px; }
 .pf-project-actions a { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; border-bottom: 1px solid #a6b29e; font-size: 12px; }
 .pf-project-actions a:hover { border-color: currentColor; }
-.pf-projects-gallery .pf-visual-signalwatch { aspect-ratio: 16 / 9; }
 .pf-projects-gallery .pf-project-barpath-ai .pf-project-content { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 52px; }
 .pf-projects-gallery .pf-project-barpath-ai .pf-project-copy { display: flex; flex-direction: column; gap: 18px; padding: 0; }
 .pf-projects-gallery .pf-project-barpath-ai .pf-project-preview { grid-column: 1; grid-row: 1; }
@@ -89,7 +88,6 @@ html:has(.portfolio) { scroll-behavior: smooth; }
 .pf-visual-barpath-ai { background: #253b33; color: #e1eee4; }
 .pf-visual-romtrack { background: #f6f7f5; color: #14201e; }
 .pf-project-visual img { width: 100%; height: 100%; object-fit: contain; }
-.pf-visual-signalwatch img { object-fit: cover; }
 .pf-project-type { height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 8%; gap: 18px; }
 .pf-project-type > span { font-size: 11px; font-family: var(--font-mono), monospace; text-transform: uppercase; }
 .pf-project-type strong { font-size: 50px; font-weight: 500; line-height: 1.1; }
@@ -243,7 +241,6 @@ html:has(.portfolio) { scroll-behavior: smooth; }
   .pf-projects-gallery .pf-project-copy h3 { font-size: 30px; }
   .pf-projects-gallery .pf-project-barpath-ai .pf-project-content { display: flex; flex-direction: column; align-items: stretch; gap: 24px; }
   .pf-projects-gallery .pf-visual-barpath-ai { aspect-ratio: 4 / 5; }
-  .pf-projects-gallery .pf-visual-signalwatch { aspect-ratio: 4 / 3; }
   .pf-projects-gallery .pf-project-content { gap: 24px; }
   .pf-explorations { padding: 0 6% 48px; }
   .pf-explorations .pf-section-heading { align-items: start; flex-direction: column; gap: 16px; }
