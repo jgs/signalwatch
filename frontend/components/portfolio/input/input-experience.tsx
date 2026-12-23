@@ -7,7 +7,8 @@ import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Camera, Camera
 import { profile, projects as allProjects } from "@/lib/portfolio";
 
 // The hand-controlled experiment is calibrated for three projects (hand zones and previews below).
-const projects = allProjects.filter(project => project.slug !== "romtrack");
+const order = ["squat-judge", "barpath-ai", "romtrack"];
+const projects = order.flatMap(slug => allProjects.filter(project => project.slug === slug));
 import { InputField } from "./input-field";
 import { useCameraInput } from "./use-camera-input";
 import { useHandNavigation } from "./use-hand-navigation";
@@ -15,8 +16,8 @@ import { clampViewZoom } from "@/lib/hand-gestures";
 import { SignalTrail } from "./signal-trail";
 
 type Mode = "mouse" | "camera" | null;
-const previews = ["/portfolio/anatomy/male-front-dark.webp", "/portfolio/barpath-poster.png", "/visual-context/ai-infrastructure-context.png"];
-const previewLabels = ["Educational anatomy illustration / not a model output", "Still from the recorded project demo", "Generated project artwork / not telemetry"];
+const previews = ["/portfolio/anatomy/male-front-dark.webp", "/portfolio/barpath-poster.png", "/portfolio/romtrack-report.png"];
+const previewLabels = ["Educational anatomy illustration / not a model output", "Still from the recorded project demo", "Report from an automated end-to-end test / synthetic pose input"];
 
 export function InputExperience() {
   const [mode, setMode] = useState<Mode>(null);

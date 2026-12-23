@@ -48,8 +48,7 @@ export function WorkIndex() {
       <div className="pf-work-heading">
       <div className="pf-section-heading">
         <div>
-          <span className="pf-section-label">01 / A selection of things I build</span>
-          <h2 id="work-title">Selected work<span className="pf-count"> / {String(projects.length).padStart(2, "0")}</span></h2>
+          <h2 id="work-title">Projects<span className="pf-count"> / {String(projects.length).padStart(2, "0")}</span></h2>
         </div>
         <div className="pf-view-switch" role="group" aria-label="Project layout">
           <button aria-label="Gallery view" title="Gallery view" aria-pressed={view === "gallery"} onClick={() => setView("gallery")}><Grid2X2 size={18} /></button>

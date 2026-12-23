@@ -49,22 +49,6 @@ export const projects = [
     boundary: "The default detector is an OpenCV baseline. Velocity is measured in pixels per second; calibrated physical velocity is listed as future work in the repository.",
     steps: ["Training footage", "Barbell detection", "Trajectory smoothing", "Annotated export"], action: null,
   },
-  {
-    slug: "signalwatch", number: "04", name: "SIGNALWATCH", category: "Systems / Observability",
-    summary: "Making system behavior inspectable.",
-    description: "Source monitoring, runtime visibility, and a browser-based perception lab, brought together in one operational interface.",
-    stack: ["Next.js", "FastAPI", "WebSockets", "TensorFlow.js"],
-    repo: "https://github.com/jgs/signalwatch", demo: null,
-    image: "/visual-context/ai-infrastructure-context.png",
-    poster: null,
-    imageAlt: "Generated infrastructure illustration used by the SIGNALWATCH project",
-    mediaLabel: "Project artwork / generated visual context",
-    question: "How do we make the evidence behind an intelligent system easier to inspect?",
-    approach: "The frontend separates source-backed updates from runtime events. The perception lab runs COCO-SSD in the browser and records actual outputs under input degradation. Source trails and explicit unavailable states form the core of the project.",
-    boundary: "Live data depends on the configured backend and collectors. The lab depends on the browser model loading successfully. Illustrative artwork is not a system measurement.",
-    steps: ["Source ingestion", "Runtime events", "Evidence ledger", "Perception lab"],
-    action: { href: "/signalwatch", label: "Explore SIGNALWATCH" },
-  },
 ] as const;
 
 export type PortfolioProject = (typeof projects)[number];

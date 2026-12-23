@@ -15,13 +15,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params; const project = projects.find(item => item.slug === slug);
   if (!project) notFound();
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
-  const sequential = project.slug !== "signalwatch";
-  const FlowList = sequential ? "ol" : "ul";
   return (
     <main className="portfolio">
       <PortfolioNav />
       <section className="pf-case">
-        <Link href="/#work" className="pf-text-link"><ArrowLeft size={16} /> Selected work</Link>
+        <Link href="/vision#work" className="pf-text-link"><ArrowLeft size={16} /> Computer vision</Link>
         <header>
           <span className="pf-section-label">{project.number} / {project.category}</span>
           <h1>{project.name}</h1>
@@ -30,9 +28,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </header>
         <ProjectVisual project={project} />
         <section className="pf-case-flow" aria-labelledby="workflow-title">
-          <span className="pf-section-label">{sequential ? "One documented workflow" : "Project components"}</span>
-          <h2 id="workflow-title">{sequential ? "From input to output." : "Inside the system."}</h2>
-          <FlowList>{project.steps.map((step, index) => <li key={step}><span>{String(index + 1).padStart(2, "0")}</span><strong>{step}</strong>{sequential && index < project.steps.length - 1 ? <ArrowRight size={16} aria-hidden="true" /> : null}</li>)}</FlowList>
+          <span className="pf-section-label">One documented workflow</span>
+          <h2 id="workflow-title">From input to output.</h2>
+          <ol>{project.steps.map((step, index) => <li key={step}><span>{String(index + 1).padStart(2, "0")}</span><strong>{step}</strong>{index < project.steps.length - 1 ? <ArrowRight size={16} aria-hidden="true" /> : null}</li>)}</ol>
         </section>
         <div className="pf-case-body">
           <div><span className="pf-section-label">The question</span><h2>{project.question}</h2></div>

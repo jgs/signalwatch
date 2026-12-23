@@ -4,8 +4,23 @@ import { ArrowUpRight } from "lucide-react";
 import { PortfolioNav, PortfolioFooter } from "@/components/portfolio/shell";
 import { profile } from "@/lib/portfolio";
 
-export const metadata: Metadata = { title: "About me", description: "Anxo Fandiño: Intelligent Systems Engineering student building computer vision tools for human movement, from strength training to rehabilitation." };
+export const metadata: Metadata = { title: "About", description: "Anxo Fandiño studies Intelligent Systems Engineering in Spain and uses AI to read old manuscripts and check history against the original documents." };
 
 export default function AboutPage() {
-  return <main className="portfolio"><div className="pf-dark-header"><PortfolioNav /></div><section className="pf-about-page"><span className="pf-section-label">About me</span><h1>Anxo Fandi&#241;o.<br /><em>Always curious.</em></h1><div className="pf-about-body"><h2>From a camera frame<br />to a working system.</h2><div><p>I study Intelligent Systems Engineering at Universidad Intercontinental de la Empresa. I build projects to explore how software can interpret movement, process visual information, and make system behavior easier to understand.</p><p>That has taken me from squat analysis and barbell tracking to browser-based rehabilitation tracking, source monitoring, and perception experiments. The common thread is the whole process: finding a question, building something, then making its behavior and limitations inspectable.</p><p>My work spans Python, OpenCV, MediaPipe, TensorFlow, FastAPI, TypeScript, Next.js, WebSockets, and Docker. Each project is a chance to connect the parts and explain the decisions behind them.</p><a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="pf-text-link">My background on LinkedIn <ArrowUpRight size={18} /></a></div></div><div className="pf-about-interests"><span className="pf-section-label">Areas I explore</span><ul><li>Computer vision</li><li>Movement &amp; biomechanics</li><li>Real-time systems</li><li>Interfaces &amp; observability</li></ul><Link href="/#work" className="pf-text-link">See the projects <ArrowUpRight size={18} /></Link></div></section><PortfolioFooter /></main>;
+  return (
+    <main className="rx">
+      <PortfolioNav />
+      <header className="rx-page-head"><h1>An engineering student in the archives</h1></header>
+      <section className="rx-about"><div className="rx-wide">
+        <div className="rx-prose">
+          <p className="rx-lead">I’m Anxo Fandiño, a fourth-year Intelligent Systems Engineering student at Universidad Intercontinental de la Empresa, in Spain.</p>
+          <p>Libraries have put millions of old pages online, and many have never been studied. I use AI agents to go through them, read the handwriting and compare what they say with what the books say. The subjects so far run from Kushan coins and Bactrian contracts to the history of Spain and the Atlantic.</p>
+          <p>I’m not a historian. That is why every study shows its sources, says how sure I am and lists what could prove it wrong.</p>
+          <p>I also build <Link href="/vision">computer vision tools for human movement</Link>, mainly with Python, FastAPI, TypeScript and Next.js.</p>
+          <div className="rx-links"><Link href="/#research" className="rx-link">See the research<ArrowUpRight size={18} aria-hidden="true" /></Link><a href={profile.linkedin} className="rx-link">My background on LinkedIn<ArrowUpRight size={18} aria-hidden="true" /></a></div>
+        </div>
+      </div></section>
+      <PortfolioFooter />
+    </main>
+  );
 }

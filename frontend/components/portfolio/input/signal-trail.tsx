@@ -4,10 +4,10 @@ import { useRef, useState } from "react";
 import { Activity, CameraOff, Check, Crosshair, Dumbbell, Play, RotateCcw, Scan } from "lucide-react";
 import squatArtwork from "./thumbnails/squat.webp";
 import barPathArtwork from "./thumbnails/barpath.webp";
-import signalWatchArtwork from "./thumbnails/signalwatch.webp";
+import romtrackArtwork from "./thumbnails/romtrack.webp";
 
 const points = [[20, 23], [76, 62], [34, 73], [71, 24], [48, 48], [19, 61], [80, 77], [45, 20], [67, 47]];
-const artworks = [[squatArtwork, Scan], [barPathArtwork, Dumbbell], [signalWatchArtwork, Activity]] as const;
+const artworks = [[squatArtwork, Scan], [barPathArtwork, Dumbbell], [romtrackArtwork, Activity]] as const;
 
 export function SignalTrail({ unlockedBy, cameraOn, onStopCamera }: { unlockedBy: "gesture" | "button"; cameraOn: boolean; onStopCamera: () => void }) {
   const [round, setRound] = useState<"ready" | "playing" | "complete">("ready");

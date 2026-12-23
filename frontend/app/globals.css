@@ -13,14 +13,12 @@
 html,
 body {
   min-height: 100%;
-  background: #f4f7f2;
+  background: #ffffff;
 }
 
 body {
-  color: #111b16;
-  background:
-    radial-gradient(circle at 78% 6%, rgba(79, 126, 92, 0.12), transparent 30rem),
-    linear-gradient(180deg, #f7faf5 0%, #f4f7f2 52%, #eef3ee 100%);
+  color: #14130f;
+  background: #fff;
 }
 
 a {
@@ -29,8 +27,8 @@ a {
 }
 
 ::selection {
-  background: rgba(79, 126, 92, 0.18);
-  color: #111b16;
+  background: #ffe14d;
+  color: #14130f;
 }
 
 ::-webkit-scrollbar {
@@ -38,28 +36,10 @@ a {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f4f7f2;
+  background: #ffffff;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c6d0c8;
-  border: 2px solid #f4f7f2;
-}
-
-@layer components {
-  .console-panel {
-    @apply border border-signal-line/80 bg-signal-panel/90 shadow-console;
-  }
-
-  .terminal-label {
-    @apply font-mono text-[0.68rem] uppercase tracking-normal text-signal-muted;
-  }
-
-  .terminal-value {
-    @apply font-mono text-signal-text;
-  }
-
-  .event-stream-mask {
-    mask-image: linear-gradient(180deg, #000 0%, #000 82%, transparent 100%);
-  }
+  background: #b9b8b2;
+  border: 2px solid #ffffff;
 }
