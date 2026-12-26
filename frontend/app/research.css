@@ -11,6 +11,7 @@
 }
 html { scroll-padding-top: calc(var(--rx-nav) + 12px); }
 html:has(.rx) { scroll-behavior: smooth; }
+.rx section[id] { scroll-margin-top: -12px; }
 .rx { color: var(--rx-ink); background: var(--rx-white); font: 17px/1.6 var(--font-sans), system-ui, sans-serif; overflow-x: clip; }
 .rx *, .rx-nav *, .rx-footer * { min-width: 0; }
 .rx :is(h1, h2), .rx-page-head h1, .rx-footer h2 { font-family: var(--font-fell), Georgia, serif; font-weight: 400; line-height: 1.02; text-wrap: balance; }
