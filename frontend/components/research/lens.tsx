@@ -30,6 +30,7 @@ export function ReadingLens() {
     const tick = (time: number) => {
       if (!start) start = time;
       const width = box.clientWidth, height = box.clientHeight;
+      if (!width) { if (visible) frame = requestAnimationFrame(tick); return; } // Its section is closed.
       const pageWidth = Math.max(width, 820), scale = pageWidth / page.width, pageHeight = page.height * scale;
       const radius = clamp(width * .2, 112, 168), marginX = Math.min(width * .3, 150), marginY = 110;
       const spareX = pageWidth - width, spareY = Math.max(0, pageHeight - height);

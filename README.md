@@ -2,7 +2,7 @@
 
 The website of Anxo Fandiño: old manuscripts, read with AI. Built with Next.js and TypeScript, in English.
 
-![The home page: a 16th-century manuscript with a round lens that turns the handwriting into English](assets/home.jpg)
+![The home page: a study at night with a model ship, a map of Spain, a red chair and a desk full of papers](assets/room.jpg)
 
 ## Pages
 
@@ -13,6 +13,18 @@ The website of Anxo Fandiño: old manuscripts, read with AI. Built with Next.js 
 | `/work/[slug]` | One page for each computer vision project |
 | `/input` | Hand-controlled navigation. The camera is optional and its video stays in the browser |
 | `/about` | About Anxo |
+
+## The room
+
+The home page has two views of the same sections. The page shows them one after another. The room is a study in 3D where touching an object opens its find: the notebook is Paquimé, the letters are Aragon, the chalice is Marchena, the chair is Lima, the ship is Cartagena de Indias, the window is the storm, the seismograph is Agadir, the map is Zamora and the coin is Kushan. The laptop, the inkwell, the blue book and the camera open the method, the contact, the Bactrian corpus and computer vision.
+
+![The same home page read as a page: a 16th-century manuscript with a round lens that turns the handwriting into English](assets/home.jpg)
+
+- The server always sends the page. A small script chooses the room before anything is painted, except for search engines, readers who ask for less motion and browsers without WebGL 2. A machine that cannot draw the room fast enough goes to the page too. The reader can change at any time and the choice is remembered (`components/room/view.ts` and `first-view.ts`).
+- `components/room/room.tsx` is the interface, `scene.ts` the scene, `objects.ts` says what can be touched and where the camera goes, `surfaces.ts` what everything is made of and `shaders.ts` how it is drawn.
+- The models, the textures and the light in `frontend/public/room` were made for this site with Blender. The light is worked out beforehand and stored in two pictures, so nothing that casts a shadow can be moved without working it out again. The abbess’s chair is the exception: its fall was simulated once (`chair.json`) and the wall and the floor have a second light for when it lies in pieces (`light-fallen-*.webp`).
+- Before it opens, the scene measures how long the machine takes to draw the room and chooses how many pixels it can afford. It draws sixty pictures a second at most, even on faster screens, and never leaves more than two unfinished.
+- The map on the wall shows the province of Zamora and no place inside it. Keep it that way.
 
 ## The interactive parts
 
@@ -25,7 +37,7 @@ The website of Anxo Fandiño: old manuscripts, read with AI. Built with Next.js 
 - **Storm map** (`components/research/storm-map.tsx`). The hours and quotations come from the same repository. The path is assumed and the spiral is a symbol.
 - **Coin** (`components/research/coin.tsx`). A 3D drawing of the two emblems, not a copy of the coin.
 
-To add a finding, publish its repository first, then add a row to `finds` and a section to `app/page.tsx`, and change the number of finds in the index and in `app/layout.tsx`. Percentages are Anxo's own estimates and must match the ones in the repository.
+To add a finding, publish its repository first, then add a row to `lib/finds.ts`, a section to `app/page.tsx` and, if it has an object, a row to `components/room/objects.ts`, and change the number of finds in the index and in `app/layout.tsx`. Percentages are Anxo's own estimates and must match the ones in the repository.
 
 ## Run it
 
@@ -37,6 +49,6 @@ From `frontend`: `npm ci`, then `npm run dev`. Checks: `npm run typecheck`, `npm
 - Aerial photographs: derived from PNOA 2006, 2007, 2011 and 2023, CC BY 4.0, scne.es. Turned and cropped, with the plough lines removed except in 2007.
 - *Gazeta de Lisboa* (1731), Raynal (1780) and Von Hoff (1840): public domain, cropped, with highlights added.
 - Coin photographs: B. K. Afridi and M. N. Qazi, 2025, CC BY-ND 4.0, unmodified.
-- Coastlines: Natural Earth, public domain.
+- Coastlines: Natural Earth, public domain. Provinces: derived from data of the Instituto Geográfico Nacional, CC BY 4.0, scne.es.
 - Anatomy illustration: `js-rich-body-highlighter`, MIT. The licence is in `frontend/public/portfolio/anatomy/LICENSE`.
 - The videos in `frontend/public/video` are all rights reserved.

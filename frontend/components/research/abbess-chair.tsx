@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 const days = [
   { label: "12 Nov, the paper", quote: "Better not to be a virgin than to be an arrogant one.", who: "Friar Bernardo de Medina, for a nun with a past", chair: "A tall armchair with a blue cushion, intact" },
@@ -31,7 +31,17 @@ const leg = <><rect x="-9" y="-92" width="18" height="184" /><rect x="-13" y="82
 const arm = <><path d="M-26-12 2-11Q26-9 27 8A14 14 0 0 1-1 9Q-6 3-26 3Z" /><path className="rx-carved" d="M19 8A6.5 6.5 0 1 1 12 1.5" /></>;
 
 export function AbbessChair() {
-  const [day, setDay] = useState(0);
+  const [day, setDay] = useState(0), vote = useRef(0);
+  // In the room, the chair that breaks is the one by the desk, a moment after someone comes to see it.
+  useEffect(() => { window.dispatchEvent(new CustomEvent("rx-chair", { detail: day === 1 })); }, [day]);
+  useEffect(() => {
+    const open = (event: Event) => {
+      window.clearTimeout(vote.current); setDay(0);
+      if ((event as CustomEvent<string | null>).detail === "lima") vote.current = window.setTimeout(() => setDay(1), 3200);
+    };
+    window.addEventListener("rx-open", open);
+    return () => { window.clearTimeout(vote.current); window.removeEventListener("rx-open", open); };
+  }, []);
   return (
     <div className="rx-chair" data-broken={day === 1}>
       <div className="rx-chair-room">
@@ -68,7 +78,7 @@ export function AbbessChair() {
         </svg>
       </div>
       <div className="rx-bar" role="group" aria-label="Day in November 1686">
-        {days.map((item, index) => <button key={item.label} type="button" aria-pressed={day === index} onClick={() => setDay(index)}>{item.label}</button>)}
+        {days.map((item, index) => <button key={item.label} type="button" aria-pressed={day === index} onClick={() => { window.clearTimeout(vote.current); setDay(index); }}>{item.label}</button>)}
       </div>
     </div>
   );

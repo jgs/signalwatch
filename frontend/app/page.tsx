@@ -13,6 +13,10 @@ import { Coin } from "@/components/research/coin";
 import { CoinQuiz } from "@/components/research/coin-quiz";
 import { Certainty } from "@/components/research/certainty";
 import { Clip } from "@/components/research/clip";
+import { Room } from "@/components/room/room";
+import { ViewSwitch } from "@/components/room/view-switch";
+import { firstView } from "@/components/room/first-view";
+import { finds } from "@/lib/finds";
 import { mexico } from "@/lib/research-maps";
 import { folios } from "@/lib/manuscript";
 
@@ -24,19 +28,6 @@ const cartagena = "https://github.com/jgs/poeta-flota-san-jose";
 const agadir = "https://github.com/jgs/agadir-1731";
 const zamora = "https://github.com/jgs/fosos-desde-el-aire";
 const kushan = "https://github.com/jgs/kushan-coins-khyber-32";
-
-// In the order of the page. Each row of the index takes the colour of its section.
-const finds = [
-  { id: "paquime", year: "1566", title: "A witness at Paquimé", place: "Northern Mexico", color: "#fff", ink: "#14130f" },
-  { id: "gascons", year: "1598", title: "“On the grounds of poor health”", place: "Aragon", color: "#ffe14d", ink: "#14130f" },
-  { id: "marchena", year: "1620", title: "“I am the one who ordains you”", place: "Marchena", color: "#5a1f50", ink: "#fff" },
-  { id: "lima", year: "1686", title: "Can an abbess have a past?", place: "Lima", color: "#b3123a", ink: "#fff" },
-  { id: "cartagena", year: "c. 1707", title: "The poem the insects ate", place: "Cartagena de Indias", color: "#f7a8b8", ink: "#14130f" },
-  { id: "storm", year: "1722", title: "Two disasters, one storm?", place: "Tenerife to Huelva", color: "#0b5563", ink: "#fff" },
-  { id: "agadir", year: "1731", title: "How a storm became an earthquake", place: "Agadir", color: "#f2492e", ink: "#14130f" },
-  { id: "rings", year: "Prehistory", title: "Two rings you can only see from the air", place: "Province of Zamora", color: "#9fd07a", ink: "#14130f" },
-  { id: "kushan", year: "2nd century", title: "The Moon and the Sun on a Kushan coin", place: "Kushan Empire", color: "#f0b93a", ink: "#14130f" },
-];
 
 const Out = ({ href, children }: { href: string; children: string }) => <a href={href} className="rx-link">{children}<ArrowUpRight size={18} aria-hidden="true" /></a>;
 
@@ -95,12 +86,9 @@ const method = [
   ["Publish everything", "Each study includes its sources and data, what is still uncertain and what could prove it wrong. The one thing I keep back is where the two rings are."],
 ];
 
-export default function HomePage() {
+function Sections() {
   return (
-    <main className="rx">
-      <a href="#research" className="pf-skip">Skip to the research</a>
-      <PortfolioNav />
-
+    <>
       <section className="rx-hero">
         <div className="rx-hero-copy">
           <h1>Old manuscripts, read with AI</h1>
@@ -112,7 +100,7 @@ export default function HomePage() {
         <ReadingLens />
       </section>
 
-      <section className="rx-index" id="research" aria-labelledby="index-title">
+      <section className="rx-index" id="research" data-find="research" aria-labelledby="index-title">
         <div className="rx-wide">
           <div>
             <h2 id="index-title">Nine finds</h2>
@@ -125,9 +113,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="rx-paquime" id="paquime">
+      <section className="rx-paquime" id="paquime" data-find="paquime">
         <div className="rx-wide">
           <header><p className="rx-year">1566</p><h2>A witness at Paquimé</h2></header>
+          <div className="rx-room-lens"><p>This page has been in a Seville notebook since the 16th century. Move the lens over it.</p><ReadingLens /></div>
           <div className="rx-paquime-top">
             <div className="rx-prose">
               <p className="rx-lead">Between his accounts, someone in Seville copied two pages by a person who had travelled with Francisco de Ibarra to northern Mexico.</p>
@@ -154,7 +143,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="rx-gascons" id="gascons" aria-labelledby="gascons-title">
+      <section className="rx-gascons" id="gascons" data-find="gascons" aria-labelledby="gascons-title">
         <div className="rx-wide">
           <div className="rx-split">
             <div className="rx-prose">
@@ -185,7 +174,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="rx-marchena" id="marchena" aria-labelledby="marchena-title">
+      <section className="rx-marchena" id="marchena" data-find="marchena" aria-labelledby="marchena-title">
         <div className="rx-wide">
           <div className="rx-split">
             <div className="rx-prose">
@@ -210,7 +199,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="rx-lima" id="lima" aria-labelledby="lima-title">
+      <section className="rx-lima" id="lima" data-find="lima" aria-labelledby="lima-title">
         <div className="rx-lima-top">
           <AbbessChair />
           <div className="rx-prose">
@@ -237,7 +226,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="rx-cartagena" id="cartagena" aria-labelledby="cartagena-title">
+      <section className="rx-cartagena" id="cartagena" data-find="cartagena" aria-labelledby="cartagena-title">
         <div className="rx-wide">
           <div className="rx-split">
             <div>
@@ -265,7 +254,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="rx-hurricane" id="storm" aria-labelledby="storm-title">
+      <section className="rx-hurricane" id="storm" data-find="storm" aria-labelledby="storm-title">
         <StormMap />
         <div className="rx-hurricane-copy">
           <p className="rx-year">1722</p>
@@ -273,7 +262,7 @@ export default function HomePage() {
           <p>On 25 October a hurricane struck Tenerife. The next morning, 1,300 km away, a violent storm tore through the Algarve and Huelva. Each place told its own story. The hours, the winds and a Dutch warship’s log suggest it was the same storm.</p>
         </div>
       </section>
-      <section className="rx-hurricane-more">
+      <section className="rx-hurricane-more" data-find="storm">
         <div className="rx-wide">
           <Film name="huracan-1722" title="El Viento Grande" length="3 min 45 s" />
           <div>
@@ -289,7 +278,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="rx-agadir" id="agadir" aria-labelledby="agadir-title">
+      <section className="rx-agadir" id="agadir" data-find="agadir" aria-labelledby="agadir-title">
         <div className="rx-wide">
           <header><p className="rx-year">1731</p><h2 id="agadir-title">How a storm became an earthquake</h2>
             <p className="rx-lead">Catalogues list an earthquake that destroyed Agadir, Morocco, in 1731. A letter written there that February describes something else.</p></header>
@@ -314,7 +303,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="rx-rings" id="rings" aria-labelledby="rings-title">
+      <section className="rx-rings" id="rings" data-find="rings" aria-labelledby="rings-title">
         <Rings>
           <p className="rx-year">Prehistory</p>
           <h2 id="rings-title">Two rings you can only see from the air</h2>
@@ -326,7 +315,7 @@ export default function HomePage() {
         </Rings>
       </section>
 
-      <section className="rx-kushan" id="kushan" aria-labelledby="kushan-title">
+      <section className="rx-kushan" id="kushan" data-find="kushan" aria-labelledby="kushan-title">
         <div className="rx-wide">
           <div className="rx-kushan-coin"><Coin /><small>A drawing of the two emblems, not a copy of the coin. Drag to turn it.</small></div>
           <div className="rx-kushan-copy">
@@ -339,14 +328,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="rx-oxford">
+      <section className="rx-oxford" id="oxford" data-find="oxford">
         <div className="rx-wide">
           <h2>A correction in Oxford’s Bactrian corpus</h2>
           <p>Two contracts in the Invisible East Digital Corpus shared an identical 108-character line that fitted only one of them. I reported it, and the team corrected line 3′ of <a href="https://www.invisible-east.org/corpus/24/">DOC 5</a>. You can compare it with <a href="https://www.invisible-east.org/corpus/4/">DOC 116</a>. Nicholas Sims-Williams had already published the correct reading.</p>
         </div>
       </section>
 
-      <section className="rx-method" id="method">
+      <section className="rx-method" id="method" data-find="method">
         <div className="rx-wide">
           <h2>How I work</h2>
           <ol>{method.map(([name, text]) => <li key={name}><h3>{name}</h3><p>{text}</p></li>)}</ol>
@@ -354,7 +343,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="rx-software">
+      <section className="rx-software" id="vision" data-find="vision">
         <div className="rx-wide">
           <h2>I also build computer vision</h2>
           <p>Barbell paths, squat analysis and rehabilitation at home, from an ordinary camera.</p>
@@ -362,6 +351,17 @@ export default function HomePage() {
         </div>
       </section>
       <PortfolioFooter />
+    </>
+  );
+}
+
+export default function HomePage() {
+  return (
+    <main className="rx">
+      <script dangerouslySetInnerHTML={{ __html: firstView }} />
+      <a href="#research" className="pf-skip">Skip to the research</a>
+      <PortfolioNav><ViewSwitch /></PortfolioNav>
+      <Room><Sections /></Room>
     </main>
   );
 }

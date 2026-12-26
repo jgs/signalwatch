@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import "./portfolio.css";
 import "./research.css";
+import "./room.css";
 
 const fell = IM_Fell_Double_Pica({
   subsets: ["latin"],
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Anxo Fandiño, old manuscripts read with AI",
     description:
-      "A witness at Paquimé, a nun told to say Mass, a poem eaten by termites and six more finds. Move the lens and read the original page.",
+      "A study at night where every object opens a find: a witness at Paquimé, a nun told to say Mass, a poem eaten by termites and six more.",
     url: "https://jgsops.dev",
     siteName: "Anxo Fandiño",
     type: "website",
@@ -52,7 +53,7 @@ export const metadata: Metadata = {
         url: "/share.jpg",
         width: 1200,
         height: 630,
-        alt: "A 16th-century manuscript page with a blue lens turning the handwriting into English"
+        alt: "A study at night: a model ship on a shelf, an old map of Spain, a red chair and a desk with a green lamp"
       }
     ]
   },
@@ -60,7 +61,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Anxo Fandiño, old manuscripts read with AI",
     description:
-      "A witness at Paquimé, a nun told to say Mass, a poem eaten by termites and six more finds. Move the lens and read the original page.",
+      "A study at night where every object opens a find: a witness at Paquimé, a nun told to say Mass, a poem eaten by termites and six more.",
     images: ["/share.jpg"]
   }
 };
