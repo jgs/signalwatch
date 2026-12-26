@@ -2,6 +2,8 @@ import Link from "next/link";
 import { profile } from "@/lib/portfolio";
 import { CopyEmail } from "./copy-email";
 
+const manuscripts = ["A 331/144", "A 331/141", "A 331/021", "A 330/126", "A 331/249"];
+
 export function PortfolioNav() {
   return (
     <header className="rx-nav"><nav aria-label="Main">
@@ -21,7 +23,7 @@ export function PortfolioFooter() {
         <a href={profile.github}>GitHub</a><a href={profile.twitter}>X</a><a href={profile.linkedin}>LinkedIn</a>
         <Link href="/vision">Computer vision</Link><Link href="/about">About</Link>
       </div>
-      <small>Manuscript: Biblioteca de la Universidad de Sevilla, <a href="https://archive.org/details/A331144">A 331/144</a>, public domain. Coastlines: Natural Earth.</small>
+      <small>Manuscripts: Biblioteca de la Universidad de Sevilla, {manuscripts.map((shelfmark, index) => <span key={shelfmark}>{index ? ", " : ""}<a href={`https://archive.org/details/${shelfmark.replace(/\W/g, "")}`}>{shelfmark}</a></span>)}, public domain. Aerial photographs: derived from PNOA 2006, 2007, 2011 and 2023, CC BY 4.0, scne.es. Coastlines: Natural Earth.</small>
     </footer>
   );
 }

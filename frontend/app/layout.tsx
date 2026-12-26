@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     template: "%s / Anxo Fandiño"
   },
   description:
-    "Anxo Fandiño uses AI to read old handwriting and check history against the original documents: Paquimé in 1566, the hurricane of 1722, Agadir in 1731 and a Kushan coin.",
+    "Anxo Fandiño uses AI to read old manuscripts and check history against the original documents. Nine finds, from a witness at Paquimé in 1566 to two buried rings seen from the air.",
   icons: {
     icon: [
       { url: "/portfolio-mark.svg", type: "image/svg+xml" }
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Anxo Fandiño, old manuscripts read with AI",
     description:
-      "A witness at Paquimé, a storm from Tenerife to Huelva and an earthquake that was probably a storm. Move the lens and read the original page.",
+      "A witness at Paquimé, a nun told to say Mass, a poem eaten by termites and six more finds. Move the lens and read the original page.",
     url: "https://jgsops.dev",
     siteName: "Anxo Fandiño",
     type: "website",
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Anxo Fandiño, old manuscripts read with AI",
     description:
-      "A witness at Paquimé, a storm from Tenerife to Huelva and an earthquake that was probably a storm. Move the lens and read the original page.",
+      "A witness at Paquimé, a nun told to say Mass, a poem eaten by termites and six more finds. Move the lens and read the original page.",
     images: ["/share.jpg"]
   }
 };
