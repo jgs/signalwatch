@@ -7,6 +7,8 @@ export type Surface = {
   metal?: number;
   /** A picture in /public/room. */
   map?: string;
+  /** A second picture over the first: the photograph of the painting, the cuts of the stone. */
+  over?: string;
   /** Seen from both sides, like a sheet of paper. */
   both?: boolean;
 };
@@ -76,4 +78,12 @@ export const surfaces: Record<string, Surface> = {
   red_leather: { color: "#6d1c1a", rough: 0.6 },
   objective: { color: "#1a2440", rough: 0.03 },
   oxford_blue: { color: "#0b2447", rough: 0.45 },
+  painting: { color: "#4a3b2c", rough: 0.42, map: "painting", over: "painting-photo" },
+  ebony: { color: "#1b120d", rough: 0.24 },
+  stone: { color: "#b3a58c", rough: 0.92, map: "stone", over: "stone-letters" },
+  stone_side: { color: "#b3a58c", rough: 0.95, map: "stone" },
+  codex_leaf: { color: "#b99a6b", rough: 0.82, map: "codex-leaf", both: true },
+  pearl: { color: "#efe7dc", rough: 0.13 },
+  quarto: { color: "#d6bd86", rough: 0.62, map: "quarto" },
+  plate: { color: "#d9a648", rough: 0.42, metal: 0.35, map: "quarto" },
 };

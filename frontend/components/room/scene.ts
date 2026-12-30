@@ -32,6 +32,8 @@ export type Room = {
   words(): { left: number; baseline: number; size: number };
   toggleLamp(): void;
   breakChair(broken: boolean): void;
+  /** What the reader has done in the section of a find, for its object to do the same. */
+  act(find: string, value: number): void;
   stop(): void;
 };
 
@@ -46,6 +48,8 @@ const uniform = <T,>(value: T) => ({ value });
 /** Moves a value towards another at a speed that does not depend on the frame rate. */
 const glide = (from: number, to: number, rate: number, step: number) => to + (from - to) * Math.exp(-rate * step);
 const inOut = (t: number) => (t < .5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2);
+/** Like glide, but it starts as softly as it stops. */
+const swing = (from: { at: number; speed: number }, to: number, rate: number, step: number) => { from.speed += (rate * rate * (to - from.at) - 2 * rate * from.speed) * step; return from.at += from.speed * step; };
 const atlases = ["r", "o"] as const, lamps = ["L", "G", "W", "P"] as const;
 const FALL_BACK = 2.2, FLIGHT = 1.5;
 
@@ -147,7 +151,7 @@ export async function createRoom(canvas: HTMLCanvasElement, tag: HTMLElement, ev
   const clean = () => { for (const thing of trash.reverse()) thing.dispose(); renderer.forceContextLoss(); };
 
   // Everything travels at once. The pictures of the lights go first because they are the largest.
-  const pictures = [...new Set(Object.values(surfaces).flatMap(surface => surface.map ?? []))];
+  const pictures = [...new Set(Object.values(surfaces).flatMap(surface => [surface.map ?? [], surface.over ?? []].flat()))];
   let arrived = 0;
   const total = pictures.length + 12 + 2 + 5;
   const get = <T,>(load: () => Promise<T>) => insist(load).then(value => { events.progress(++arrived / total); return value; });
@@ -182,12 +186,15 @@ export async function createRoom(canvas: HTMLCanvasElement, tag: HTMLElement, ev
   const laptop = new Laptop(), photo = new Photo(print.photo);
   laptop.draw(0); photo.draw(0);
   const laptopTexture = picture(laptop.canvas, { repeat: true }), photoTexture = picture(photo.canvas, { repeat: true }), coinRelief = picture(relief(1024), { plain: true, repeat: true });
-  for (const [name, image] of prints) textures.set(name, name === "photo" ? photoTexture : picture(image, { repeat: true }));
+  for (const [name, image] of prints) textures.set(name, name === "photo" ? photoTexture : picture(image, { repeat: true, plain: name === "stone-letters" }));
 
   // Lamps that shine by themselves, with the lamp group that feeds them.
   const glows: { value: { value: THREE.Color }; color: THREE.Color; lamp: number }[] = [];
   const shining: Record<string, readonly [number, number, number, number]> = { shade: [.004, .085, .036, 0], shade_inside: [2.6, 2.05, 1.2, 0], bulb: [9, 6.6, 3.6, 0], lantern: [2.6, 1.5, .5, 1], screen: [.95, 1.05, 1.25, 3] };
   const still = uniform(0), raw = { glslVersion: THREE.GLSL3 } as const;
+  /** What is drawn over the painting, the stone and the leaf of the codex, from 0 to 1, and how low the light falls on the stone. */
+  const drawn: Record<string, { value: number }> = { painting: uniform(0), stone: uniform(0), codex_leaf: uniform(0) }, rake = uniform(1);
+  const drawings: Record<string, string> = { painting: "PAINTING", stone: "CARVED", codex_leaf: "PENCIL" };
 
   const solid = (name: string, atlas: "r" | "o", repeat: number, point: { value: number }) => {
     const surface = surfaces[name];
@@ -200,6 +207,8 @@ export async function createRoom(canvas: HTMLCanvasElement, tag: HTMLElement, ev
     const defines: Record<string, string> = {};
     if (atlas === "r") { defines.ROOM = ""; Object.assign(uniforms, fallen); }
     if (surface.map) { defines.PICTURE = ""; uniforms.uPicture = uniform(textures.get(surface.map)); }
+    if (surface.over) { defines.OVER = ""; uniforms.uOver = uniform(textures.get(surface.over)); }
+    if (drawings[name]) { defines.DRAWN = defines[drawings[name]] = ""; uniforms.uDrawn = drawn[name]; uniforms.uRake = rake; }
     if (surface.both) defines.BOTH = "";
     if (name === "screen") { defines.PICTURE = defines.SCREEN = ""; uniforms.uPicture = uniform(laptopTexture); }
     if (name === "curtain") defines.CURTAIN = "";
@@ -249,7 +258,7 @@ export async function createRoom(canvas: HTMLCanvasElement, tag: HTMLElement, ev
   };
   glow(cards([
     { at: [.42, 1.17, .33], size: [.34, .26], tint: [.40, .25, .11], lamp: 0 }, { at: [.42, 1.20, .33], size: [.24, .15], tint: [.03, .20, .09], lamp: 0 },
-    { at: [1.5, 2.49, .20], size: [.36, .16], tint: [.36, .26, .15], lamp: 1 }, { at: [-.06, 2.615, .26], size: [.44, .18], tint: [.36, .26, .15], lamp: 1 },
+    { at: [1.69, 2.405, .20], size: [.36, .16], tint: [.36, .26, .15], lamp: 1 }, { at: [.905, 2.405, .20], size: [.32, .16], tint: [.36, .26, .15], lamp: 1 }, { at: [-.06, 2.615, .26], size: [.44, .18], tint: [.36, .26, .15], lamp: 1 },
     { at: [-.41, .94, .30], size: [.30, .21], tint: [.02, .035, .10], lamp: 3 },
   ]), glsl.haloVertex, glsl.haloFragment);
   glow(cards([{ at: [-.145, .985, .455], size: [.038, .085] }]), glsl.haloVertex, glsl.steamFragment);
@@ -270,6 +279,15 @@ export async function createRoom(canvas: HTMLCanvasElement, tag: HTMLElement, ev
       uniforms: { ...shared, uRepeat: uniform(1), uPicture: uniform(picture(title.canvas, { plain: true })), uLight: lights.r, uGain: gains.r, uAcross: uniform(spot.across), uCorner: uniform(spot.corner), uShow: shown } })));
     words.position.set(lettering.x, lettering.y, .002); words.renderOrder = 1; scene.add(words);
   }
+
+  // The booklet and the bracelets leave their place, so their shadows go with them.
+  const shadow = (size: readonly [number, number], solid: readonly [number, number], flat: boolean) => {
+    const dark = uniform(0), mesh = new THREE.Mesh(keep(new THREE.PlaneGeometry(...size)), keep(new THREE.RawShaderMaterial({ ...raw, uniforms: { uSolid: uniform(new THREE.Vector2(...solid)), uDark: dark }, vertexShader: glsl.shadowVertex, fragmentShader: glsl.shadowFragment, transparent: true, depthWrite: false })));
+    if (flat) mesh.rotation.x = -Math.PI / 2;
+    mesh.renderOrder = 1; scene.add(mesh);
+    return { mesh, dark };
+  };
+  const onWall = shadow([.24, .27], [.50, .62], false), onShelf = shadow([.20, .11], [.66, .30], true), onDesk = [shadow([.096, .096], [.60, 0], true), shadow([.090, .090], [.60, 0], true)];
 
   const palmTexture = picture(palm(), { plain: true });
   for (const [x, y, z, width] of [[-1.30, 1.62, -.80, .86], [-1.92, 1.42, -.98, .62]]) {
@@ -301,6 +319,8 @@ export async function createRoom(canvas: HTMLCanvasElement, tag: HTMLElement, ev
     touch.box.setFromObject(touch.group);
     if (touch.name === "storm") touch.box.min.z = Math.max(touch.box.min.z, -.3);
     touch.box.getCenter(touch.tag); touch.tag.y = touch.box.max.y;
+    // The bracelets are so flat that it would be hard to point at them.
+    if (touch.name === "latacunga") touch.box.expandByVector(new THREE.Vector3(.03, .035, .03));
   }
   const near = (name: string) => touches.find(touch => touch.name === name)?.near ?? 0;
   const touched = (name: string) => touches.find(touch => touch.name === name)?.point.value ?? 0;
@@ -310,6 +330,8 @@ export async function createRoom(canvas: HTMLCanvasElement, tag: HTMLElement, ev
   let width = 1, height = 1, ratio = Math.min(window.devicePixelRatio, 2), stopped = false, frame = 0, last = 0, time = 0;
   let focus: Spot | null = null, hovered: string | null = null, hinted: string | null = null, right = 0, bottom = 0;
   let awake = Infinity, lampOn = true, lampAt = 0, strikeAt = 4, flash = 0, cameraFlash = 0, broken = false, fallTime = 0, drumTurn = 0, coinTurn = 0, coinSpeed = 0, outline = 0, pan = 0, panTo = 0, zoom = 0, zoomTo = 0;
+  const acts: Record<string, number> = {}, flight = { at: 0, speed: 0 }, gutter = new THREE.Vector3(0, .809, -.588), hinge = new THREE.Vector3(0, .0355, .010);
+  let hourNow = 0, shock = 0, slid = 0, gone = 0;
   const level = new THREE.Vector4(0, 0, 1.5, 0), mouse = new THREE.Vector2(), leaning = new THREE.Vector2(), orbit = new THREE.Vector2(), orbitTo = new THREE.Vector2();
   const view: View = { position: new THREE.Vector3(0, 1.6, 5), target: new THREE.Vector3(0, 1.5, 0), fov: 35, right: 0, bottom: 0 }, from: View = { ...view, position: view.position.clone(), target: view.target.clone() }, goal: View = { ...view, position: view.position.clone(), target: view.target.clone() };
   let flying = 1, arc = 0;
@@ -351,6 +373,7 @@ export async function createRoom(canvas: HTMLCanvasElement, tag: HTMLElement, ev
     vector.subVectors(view.position, view.target);
     const reach = vector.length(), yaw = Math.atan2(vector.x, vector.z) + leaning.x - orbit.x, pitch = clamp(Math.asin(vector.y / reach) - leaning.y + orbit.y, -.5, 1.35);
     camera.position.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(reach).add(view.target);
+    if (shock > 0 && !calm) camera.position.add(vector.set(Math.sin(time * 43), Math.sin(time * 51 + 1), 0).multiplyScalar(.011 * shock * shock * reach));
     camera.position.y = clamp(camera.position.y, .25, 3); camera.lookAt(view.target);
     camera.fov = view.fov; camera.aspect = width / height;
     camera.setViewOffset(width, height, view.right / 2, view.bottom / 2, width, height);
@@ -390,10 +413,10 @@ export async function createRoom(canvas: HTMLCanvasElement, tag: HTMLElement, ev
     feathers.visible = featherAge.value > 0 && !calm;
 
     // The photograph leaves its corner and the outline of the oval draws itself.
-    const forward = inOut(near("rings")), print = node("map__photo"), size = lerp(1, 2, forward), pin = vector2.set(1.995, 2.187, .046);
+    const forward = inOut(near("rings")), print = node("map__photo"), size = lerp(1, 2, forward), pin = vector2.set(2.062, 2.148, .046);
     turn.setFromAxisAngle(Z, .07 * forward + (calm ? 0 : Math.sin(time * 1.3) * .004 * (1 + touched("rings") * 5)));
     print.scale.setScalar(size); print.quaternion.copy(turn);
-    print.position.copy(pin).multiplyScalar(-size).applyQuaternion(turn).add(vector.set(lerp(pin.x, 1.80, forward), lerp(pin.y, 2.04, forward), lerp(pin.z, .20, forward)));
+    print.position.copy(pin).multiplyScalar(-size).applyQuaternion(turn).add(vector.set(lerp(pin.x, 1.93, forward), lerp(pin.y, 2.04, forward), lerp(pin.z, .20, forward)));
     outline = focus?.find === "rings" ? (near("rings") > .97 ? Math.min(1, outline + step / 1.6) : outline) : Math.max(0, outline - step * 3);
     if (photo.draw(inOut(outline))) photoTexture.needsUpdate = true;
 
@@ -418,6 +441,40 @@ export async function createRoom(canvas: HTMLCanvasElement, tag: HTMLElement, ev
     place("inkwell__quill", vector.set(0, .03 * writing, .02 * writing), turn.setFromEuler(euler.set(-.12 * writing + Math.sin(time * 7) * .05 * nib, 0, Math.sin(time * 5.3) * .06 * nib + touched("contact") * .1)));
     const pulled = inOut(near("oxford"));
     place("books__oxford", vector.set(.0, .004 * pulled, .065 * pulled + .018 * touched("oxford")), turn.setFromAxisAngle(X, .10 * pulled));
+
+    // The line crosses the painting as in the section, and the light goes from side to side of the stone until somebody reads it.
+    drawn.painting.value = inOut(near("linz")) * (acts.linz ?? .52);
+    const gaze = near("labels");
+    rake.value = lerp(1 + touched("labels") * .5, calm ? 1.2 : Math.cos(time * .8) * 1.5, gaze);
+    for (const [surface, name] of [["stone", "labels"], ["codex_leaf", "ethiopia"]] as const) drawn[surface].value = clamp(drawn[surface].value + (near(name) > .97 ? step / 1.8 : focus?.find === name ? 0 : -step * 3), 0, 1);
+    // A draught lifts the leaf of the codex.
+    const lift = -.16 * touched("ethiopia") - (calm ? 0 : .02 + .02 * Math.sin(time * 1.7)) * (1 - near("ethiopia"));
+    turn.setFromAxisAngle(gutter, lift);
+    place("codex__leaf", vector.copy(hinge).sub(vector2.copy(hinge).applyQuaternion(turn)), turn);
+
+    // The booklet goes from Zaragoza to London, on the same shelf, when the section says so.
+    const trip = calm ? (flight.at = (acts.lleida ?? 0) * Math.round(near("lleida"))) : swing(flight, (acts.lleida ?? 0) * Math.round(near("lleida")), 3.2, step), high = Math.sin(clamp(trip, 0, 1) * Math.PI), held = Math.max(touched("lleida"), near("lleida") * (1 - high)) * .012;
+    place("quarto__book", vector.set(1.082 * trip, .081 * trip + .16 * high + held + (calm ? 0 : Math.sin(time * 1.6) * .006 * high), .36 * high + held * 2), turn.setFromEuler(euler.set(.10 * high, -.5 * high, .05 * Math.sin(trip * Math.PI * 2))));
+    const booklet = node("quarto__book").position, landed = clamp(1 - high * 5 - held * 14, 0, 1);
+    onWall.mesh.position.set(booklet.x - .012, booklet.y + .088, .0035); onWall.dark.value = .62 * (.25 + .75 * landed) * clamp(1 - high * 1.2, 0, 1);
+    onShelf.mesh.position.set(booklet.x, home("quarto__book").position.y + .081 * trip + .0012, booklet.z); onShelf.dark.value = .7 * landed;
+
+    // The two shocks of the earthquake. After the second, the bracelets fall off the desk and nobody finds them.
+    const hour = (acts.latacunga ?? 0) * Math.round(near("latacunga"));
+    if (hour !== hourNow) { if (hour > hourNow && (hour === 1 || hour === 3)) { shock = 1; lampAt = time; } hourNow = hour; }
+    shock = Math.max(0, shock - step / 1.7);
+    slid = glide(slid, hour >= 3 ? 1 : hour >= 1 ? .35 : 0, shock > 0 ? 2.4 : 5, step); gone = clamp(gone + (hour >= 5 ? step / 1.1 : -step * 1.6), 0, 1);
+    const shaken = calm ? 0 : shock * shock + touched("latacunga") * .10, over = clamp(gone / .35, 0, 1), falling = Math.max(0, gone - .35) * 1.1;
+    for (const [index, name] of ["pearls__first", "pearls__second"].entries()) {
+      const edge = 1.005 - home(name).position.z, side = index ? 1 : -1;
+      vector.set((side * .010) * slid + Math.sin(time * 41 + index * 2) * .006 * shaken, Math.abs(Math.sin(time * 33 + index)) * .014 * shaken - 4.9 * falling * falling, lerp((edge - .045) * slid, edge + .02, over) + Math.sin(time * 37 + index * 4) * .006 * shaken + falling * .25);
+      place(name, vector, turn.setFromEuler(euler.set(falling * 9 + over * .5, side * (.5 * slid + falling * 3) + Math.sin(time * 29 + index) * .12 * shaken, Math.sin(time * 35 + index) * .10 * shaken)));
+      node(name).visible = home(name).position.y + vector.y > -.05;
+      onDesk[index].mesh.position.set(node(name).position.x, home(name).position.y + .0006, node(name).position.z + .002); onDesk[index].dark.value = .78 * clamp(1 - vector.y * 40, 0, 1) * (1 - over);
+    }
+
+    const pull = inOut(near("archive")) * .15 + touched("archive") * .018;
+    place("archive__drawer", vector.set(0, 0, pull), null); place("archive__papers", vector.set(0, 0, pull - .15), null);
     if (laptop.draw(calm ? 4 : time * (.35 + .65 * Math.max(near("method"), touched("method"))))) laptopTexture.needsUpdate = true;
   };
 
@@ -495,7 +552,9 @@ export async function createRoom(canvas: HTMLCanvasElement, tag: HTMLElement, ev
     if (moved || event.type === "pointercancel") return;
     // The second half of a double click would touch whatever the camera is passing in front of.
     if (focus && flying < .3) return;
-    const [x, y] = local(event), name = find(x, y);
+    const [x, y] = local(event);
+    // A finger is wider than its point: with nothing right under it, what is beside it counts.
+    const name = find(x, y) ?? (finger && !focus ? find(x, y - 16) ?? find(x, y + 16) ?? find(x - 16, y) ?? find(x + 16, y) : null);
     if (name === toys.lamp) { lampOn = !lampOn; lampAt = time; events.over(finger ? null : name); return; }
     events.pick(name);
   };
@@ -609,6 +668,7 @@ export async function createRoom(canvas: HTMLCanvasElement, tag: HTMLElement, ev
       return { left: (vector.x + 1) / 2 * width, baseline: (1 - vector.y) / 2 * height, size: (vector2.x - vector.x) / 2 * width };
     },
     toggleLamp() { lampOn = !lampOn; lampAt = time; },
+    act(name, value) { acts[name] = value; },
     breakChair(next) { if (next && !broken) featherAge.value = -1; broken = next; },
     stop,
   };

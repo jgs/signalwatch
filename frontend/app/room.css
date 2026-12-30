@@ -89,7 +89,10 @@ html[data-view="room"] .rx-chair blockquote { position: static; max-width: none;
   .rx-nav nav { position: relative; }
   .rx-nav .rx-switch { position: absolute; right: var(--rx-gutter); top: 2px; font-size: 15px; }
   html[data-view="room"] .rx-nav nav > div > a, .rx-sheet-bar button span span { display: none; }
+  /* The link to the archive takes the place of the two years, which only screen readers keep. */
+  .rx-sheet-bar[data-kept="true"] a > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
+@media (max-width: 370px) { .rx-sheet-bar a > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 @media (prefers-reduced-motion: reduce) {
   .rx-room *, html[data-view="room"] .rx-list { transition: none !important; }
 }

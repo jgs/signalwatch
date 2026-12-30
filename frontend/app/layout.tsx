@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { IM_Fell_Double_Pica, JetBrains_Mono, Schibsted_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { count, finds } from "@/lib/finds";
 import "./globals.css";
 import "./portfolio.css";
 import "./research.css";
@@ -27,6 +28,8 @@ const mono = JetBrains_Mono({
   display: "swap"
 });
 
+const share = `A study at night where every object opens a find: a painting bought for Hitler’s museum, a stone that was “impossible to decipher”, a nun told to say Mass and ${count(finds.slice(3)).toLowerCase()} more.`;
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://jgsops.dev"),
   title: {
@@ -34,7 +37,7 @@ export const metadata: Metadata = {
     template: "%s / Anxo Fandiño"
   },
   description:
-    "Anxo Fandiño uses AI to read old manuscripts and check history against the original documents. Nine finds, from a witness at Paquimé in 1566 to two buried rings seen from the air.",
+    `Anxo Fandiño uses AI to read old manuscripts and check history against the original documents. ${count(finds)} finds, from a witness at Paquimé in 1566 to a painting bought for Hitler’s museum in 1940.`,
   icons: {
     icon: [
       { url: "/portfolio-mark.svg", type: "image/svg+xml" }
@@ -43,8 +46,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Anxo Fandiño, old manuscripts read with AI",
-    description:
-      "A study at night where every object opens a find: a witness at Paquimé, a nun told to say Mass, a poem eaten by termites and six more.",
+    description: share,
     url: "https://jgsops.dev",
     siteName: "Anxo Fandiño",
     type: "website",
@@ -60,8 +62,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Anxo Fandiño, old manuscripts read with AI",
-    description:
-      "A study at night where every object opens a find: a witness at Paquimé, a nun told to say Mass, a poem eaten by termites and six more.",
+    description: share,
     images: ["/share.jpg"]
   }
 };

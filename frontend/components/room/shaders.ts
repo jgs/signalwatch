@@ -71,6 +71,12 @@ uniform sampler2D uLight, uWarm, uCold;
 #ifdef PICTURE
 uniform sampler2D uPicture;
 #endif
+#ifdef OVER
+uniform sampler2D uOver;
+#endif
+#ifdef DRAWN
+uniform float uDrawn, uRake;
+#endif
 #ifdef RELIEF
 uniform sampler2D uRelief;
 #endif
@@ -103,6 +109,25 @@ void main() {
   vec3 glow = uGlow;
 #ifdef SCREEN
   glow *= base; base = vec3(.008);
+#endif
+#ifdef PAINTING
+  // The photograph from the archives covers the painting as far as the line.
+  base = mix(base, texture(uOver, vUv).rgb, step(vUv.x, uDrawn));
+  glow += vec3(.55, .50, .40) * ease(.007, .003, abs(vUv.x - uDrawn)) * step(.004, uDrawn);
+#endif
+#ifdef CARVED
+  // The cuts are so worn that only a light from one side shows them. Once somebody has read them, they are gold.
+  vec2 cut = texture(uOver, vUv).rg;
+  float gold = cut.g * ease(uDrawn * 1.3, uDrawn * 1.3 - .3, vUv.x * .3 + (1. - vUv.y) * .7);
+  base = mix(base * (1. + (cut.r - .502) * .94 * uRake), vec3(.90, .60, .13), gold); glow += vec3(.55, .32, .05) * gold;
+#endif
+#ifdef PENCIL
+  // A ring around the number that somebody wrote in pencil. Inside, what is faint shows more, as under a lens.
+  vec2 off = (vUv - vec2(.59, .16)) * vec2(1., 1.24);
+  vec3 soft = textureLod(uPicture, vUv, 5.).rgb;
+  base = mix(base, clamp(soft + (base - soft) * 2.6, 0., 1.), ease(.074, .068, length(off)) * uDrawn);
+  float ring = ease(.013, .008, abs(length(off) - .075)) * step(atan(off.x, off.y) * .15915494 + .5, uDrawn) * step(.001, uDrawn);
+  base = mix(base, vec3(1., .74, .06), ring); glow += vec3(.40, .28, .02) * ring;
 #endif
   vec4 coded = texture(uLight, vLight);
 #ifdef ROOM
@@ -267,6 +292,21 @@ void main() {
   float up = vAt.y * .5 + .5, drift = (noise(vec2(up * 3. - uTime * .55, 4.)) - .5) * up * 1.1;
   float wisp = ease(.34 + up * .25, 0., abs(vAt.x - drift)) * noise(vec2(vAt.x * 3. + drift * 4., up * 4. - uTime * .9)) * ease(0., .18, up) * ease(1., .35, up);
   color = vec4(vec3(1., .86, .68) * wisp * .16 * (.25 * uLevel.y + .75 * uLevel.x), 1.);
+}`;
+
+/** The soft shadow of something that can leave its place, so it is not in the pictures of the light. A rectangle, or a ring if it has no height. */
+export const shadowVertex = /* glsl */ `
+precision highp float;
+uniform mat4 modelViewMatrix, projectionMatrix;
+in vec3 position; in vec2 uv; out vec2 vAt;
+void main() { vAt = uv * 2. - 1.; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`;
+export const shadowFragment = /* glsl */ `
+precision highp float;
+uniform vec2 uSolid; uniform float uDark;
+in vec2 vAt; out vec4 color;
+void main() {
+  float far = uSolid.y > 0. ? length(max(abs(vAt) - uSolid, 0.) / (1. - uSolid)) : abs(length(vAt) - uSolid.x) / (1. - uSolid.x);
+  far = 1. - clamp(far, 0., 1.); color = vec4(0., 0., 0., uDark * far * far);
 }`;
 
 /** Letters painted on the wall. They take the light that falls on the plaster. */
