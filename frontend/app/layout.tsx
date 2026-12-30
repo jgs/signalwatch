@@ -55,7 +55,7 @@ export const metadata: Metadata = {
         url: "/share.jpg",
         width: 1200,
         height: 630,
-        alt: "A study at night: a model ship on a shelf, an old map of Spain, a red chair and a desk with a green lamp"
+        alt: "A study at night: a model ship on a shelf, an old painting, a map of Spain, a carved stone, a red chair and a desk with a green lamp"
       }
     ]
   },

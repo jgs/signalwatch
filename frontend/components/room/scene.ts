@@ -445,7 +445,7 @@ export async function createRoom(canvas: HTMLCanvasElement, tag: HTMLElement, ev
     // The line crosses the painting as in the section, and the light goes from side to side of the stone until somebody reads it.
     drawn.painting.value = inOut(near("linz")) * (acts.linz ?? .52);
     const gaze = near("labels");
-    rake.value = lerp(1 + touched("labels") * .5, calm ? 1.2 : Math.cos(time * .8) * 1.5, gaze);
+    rake.value = lerp(1.8 + touched("labels") * .9, calm ? 1.8 : Math.cos(time * .8) * 1.8, gaze);
     for (const [surface, name] of [["stone", "labels"], ["codex_leaf", "ethiopia"]] as const) drawn[surface].value = clamp(drawn[surface].value + (near(name) > .97 ? step / 1.8 : focus?.find === name ? 0 : -step * 3), 0, 1);
     // A draught lifts the leaf of the codex.
     const lift = -.16 * touched("ethiopia") - (calm ? 0 : .02 + .02 * Math.sin(time * 1.7)) * (1 - near("ethiopia"));
@@ -461,7 +461,7 @@ export async function createRoom(canvas: HTMLCanvasElement, tag: HTMLElement, ev
 
     // The two shocks of the earthquake. After the second, the bracelets fall off the desk and nobody finds them.
     const hour = (acts.latacunga ?? 0) * Math.round(near("latacunga"));
-    if (hour !== hourNow) { if (hour > hourNow && (hour === 1 || hour === 3)) { shock = 1; lampAt = time; } hourNow = hour; }
+    if (hour !== hourNow) { if (!calm && hour > hourNow && (hour === 1 || hour === 3)) { shock = 1; lampAt = time; } hourNow = hour; }
     shock = Math.max(0, shock - step / 1.7);
     slid = glide(slid, hour >= 3 ? 1 : hour >= 1 ? .35 : 0, shock > 0 ? 2.4 : 5, step); gone = clamp(gone + (hour >= 5 ? step / 1.1 : -step * 1.6), 0, 1);
     const shaken = calm ? 0 : shock * shock + touched("latacunga") * .10, over = clamp(gone / .35, 0, 1), falling = Math.max(0, gone - .35) * 1.1;
