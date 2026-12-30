@@ -17,7 +17,7 @@ const churches: readonly Pair[] = [
 const people: readonly Pair[] = [
   { from: "Ashenafi Beyene, priest", film: ["1975", record(206945)], to: "Antippas collection, New Orleans", seen: ["2018", record(876083)], change: "The first leaf, with the owner’s name, is missing. It was already torn in 1975." },
   { from: "Haddis, priest", film: ["1974", record(203276)], to: "Subers collection, Kansas", seen: ["Undated", record(873912)], change: "Drawings that aren’t in the film. The owner’s name is still there." },
-  { from: "Abba Demissie, Addis Ababa", film: ["1974", record(203555)], to: "Howard University, Washington", seen: ["2012", record(875245)], change: "Nothing important." },
+  { from: "Abba Demissie, Addis Ababa", film: ["1974", record(203555)], to: "Howard University, Washington", seen: ["2012", record(875245)], change: "No important change." },
 ];
 const Pairs = ({ title, pairs }: { title: string; pairs: readonly Pair[] }) => (
   <div>
@@ -37,7 +37,7 @@ export function Ethiopia() {
             <p className="rx-year">1976</p>
             <h2 id="ethiopia-title">Seven books from Ethiopia</h2>
             <p className="rx-lead">In 1976 a book of psalms was filmed in Ethiopia with the name of its church in four places. In 2015 the same book was in Chicago. The name has been rubbed out in three of them and crossed out in the other.</p>
-            <p>A program compared 7,865 books filmed in Ethiopia with some 1,700 kept abroad, looking at the leaf on which each text begins. The best pairs were then checked photograph by photograph. About forty fell and seven held.</p>
+            <p>A program compared 7,865 books filmed in Ethiopia with some 1,700 kept abroad, looking at the leaf on which each text begins. The best pairs were then checked photograph by photograph. About forty pairs failed and seven held up.</p>
             <p>Four of the seven belonged to churches, and in all four the evidence of ownership has changed. I don’t know who did it or how the books left. A book can be abroad without being stolen, and I accuse no one.</p>
             <div className="rx-links"><Out href={repository}>Report and data</Out></div>
           </div>

@@ -15,7 +15,7 @@ export function Lleida() {
             <p className="rx-year">1490</p>
             <h2 id="lleida-title">The only known copy, twice</h2>
             <p className="rx-lead">In 1912 the only known copy of a book printed in Lleida in 1490 was in Zaragoza Cathedral. Today the only known copy is in London, in the British Library.</p>
-            <p>It is a booklet of twenty leaves with made-up letters from the sultan Mehmed II. I think that both are the same one.</p>
+            <p>It is a booklet of twenty leaves with made-up letters from the sultan Mehmed II. I think they are the same copy.</p>
             <p>It is a deduction. I haven’t seen the book, it has no stamp or signature that proves it, and the one in London lacks a last blank leaf that the other seems to have had. I don’t know how it left the cathedral, and I accuse no one.</p>
             <div className="rx-links"><Out href={repository}>Report and data</Out><Out href="https://data.cerl.org/istc/im00063500">Its record in the world catalogue</Out></div>
           </div>
