@@ -68,7 +68,10 @@ export function Room({ children }: { children: ReactNode }) {
 
   // Coming from another page of the site, the script of the first view has not run. Going to another page, nothing of the room must stay.
   useBrowserLayoutEffect(() => {
-    if (chosenView() === "room" && document.documentElement.dataset.view !== "room" && !/bot|crawl|spider|preview/i.test(navigator.userAgent)) setView("room", false);
+    const { dataset } = document.documentElement, late = "late" in dataset;
+    dataset.live = ""; delete dataset.late;
+    // Somebody who has waited so long is already reading the page.
+    if (!late && chosenView() === "room" && dataset.view !== "room" && !/bot|crawl|spider|preview/i.test(navigator.userAgent)) setView("room", false);
     return () => setView("page", false);
   }, []);
 
